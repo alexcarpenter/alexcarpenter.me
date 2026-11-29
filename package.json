@@ -3,7 +3,7 @@
   "type": "module",
   "version": "7.0.0",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "astro dev",
