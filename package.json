@@ -35,7 +35,7 @@
     "@types/node": "26.6.5",
     "oxlint": "1.94.0",
     "oxfmt": "0.79.0",
-    "wrangler": "4.166.0"
+    "wrangler": "4.169.1"
   },
   "packageManager": "pnpm@11.6.0"
 }
