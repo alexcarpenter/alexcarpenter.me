@@ -30,7 +30,7 @@
     "typescript": "6.0.3"
   },
   "devDependencies": {
-    "@astrojs/compiler-rs": "0.5.2",
+    "@astrojs/compiler-rs": "0.5.3",
     "@types/hast": "3.0.5",
     "@types/node": "26.6.5",
     "oxlint": "1.94.0",
