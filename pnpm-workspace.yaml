@@ -6,3 +6,9 @@ allowBuilds:
   esbuild: true
   sharp: false
   workerd: true
+
+# astro2tsx requires the runtime matching its emnapi core.
+packageExtensions:
+  "@astrojs/astro2tsx@0.1.3":
+    dependencies:
+      "@emnapi/runtime": 1.11.3
