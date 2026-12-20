@@ -4,6 +4,7 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-11-26",
   "workers_dev": false,
+  "previews": {},
   "routes": [
     {
       "pattern": "alexcarpenter.me/*",
