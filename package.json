@@ -33,9 +33,9 @@
     "@astrojs/compiler-rs": "0.5.2",
     "@types/hast": "3.0.5",
     "@types/node": "26.6.11",
-    "oxlint": "1.94.0",
+    "oxlint": "1.96.0",
     "oxfmt": "0.81.0",
-    "wrangler": "4.166.0"
+    "wrangler": "4.169.1"
   },
   "packageManager": "pnpm@11.6.0"
 }
