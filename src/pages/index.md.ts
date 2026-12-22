@@ -1,4 +1,3 @@
-import { getProjects } from "@/lib/projects";
 import type { APIRoute } from "astro";
 import { getCollection, getEntry } from "astro:content";
 
@@ -41,7 +40,7 @@ const getRepoName = (link: string) => {
 };
 
 export const GET: APIRoute = async () => {
-  const projects = await getProjects();
+  const projects = await getCollection("projects");
   const jobs = await getCollection("jobs");
   const recommendations = await getCollection("recommendations");
   const ossContributions = await getCollection("ossContributions");
@@ -116,6 +115,7 @@ export const GET: APIRoute = async () => {
     "## Projects",
     "",
     projects
+      .sort((a, b) => a.data.order - b.data.order)
       .map(
         ({ data: project }) =>
           `### [${project.name}](${project.link})\n\n${project.description}\n\n${project.type} · ${project.status}`,

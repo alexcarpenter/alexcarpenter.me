@@ -4,12 +4,14 @@ import ExternalLink from "@/components/external-link.astro";
 import SwipeCarousel from "@/components/swipe-carousel/swipe-carousel.astro";
 import BaseLayout from "@/layouts/base-layout.astro";
 import { getClerkActivity } from "@/lib/clerk-activity";
-import { getProjects } from "@/lib/projects";
 import { enforceExhaustive } from "@/lib/utils";
 import { slugify } from "@/lib/slugify";
 import { Icon } from "astro-icon/components";
 import { getCollection, getEntry, render } from "astro:content";
 
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 const jobs = await getCollection("jobs");
 const recommendations = await getCollection("recommendations");
 const ossContributions = await getCollection("ossContributions");
@@ -24,7 +26,7 @@ const repos = await getCollection("githubRepos");
 const clerkActivity = await getClerkActivity();
 
 const renderedProjects = await Promise.all(
-  (await getProjects()).map(async (entry) => {
+  projects.map(async (entry) => {
     const { Content } = await render(entry);
     return { project: entry.data, Logomark: Content };
   }),
