@@ -1,0 +1,38 @@
+<div class="site-grid" aria-hidden="true">
+  <span class="left"></span>
+  <span class="content"></span>
+  <span class="right"></span>
+</div>
+
+<style>
+  .site-grid {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .site-grid {
+      position: fixed;
+      inset: 0 5rem;
+      z-index: -1;
+      display: grid;
+      justify-content: center;
+      color: var(--color-separator);
+      pointer-events: none;
+      grid-template-columns:
+        minmax(0, 1fr) var(--site-grid-content-width)
+        minmax(0, 1fr);
+    }
+
+    .content {
+      border-inline: 1px solid currentColor;
+    }
+
+    .left {
+      border-left: 1px solid currentColor;
+    }
+
+    .right {
+      border-right: 1px solid currentColor;
+    }
+  }
+</style>

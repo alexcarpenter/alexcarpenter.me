@@ -1,0 +1,51 @@
+<svg
+  class="color-strip"
+  viewBox="0 0 720 48"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="color-strip-spectrum">
+      <stop stop-color="#eee6ce" />
+      <stop offset=".08" stop-color="#f6ce42" />
+      <stop offset=".24" stop-color="#fb4c1f" />
+      <stop offset=".51" stop-color="#ed9db5" />
+      <stop offset=".74" stop-color="#1379bc" />
+      <stop offset=".94" stop-color="#07563d" />
+      <stop offset="1" stop-color="#192521" />
+    </linearGradient>
+    <filter id="color-strip-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency=".8"
+        numOctaves="3"
+        seed="8"
+      />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".22" />
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="soft-light" />
+    </filter>
+  </defs>
+  <rect
+    width="720"
+    height="48"
+    fill="url(#color-strip-spectrum)"
+    filter="url(#color-strip-grain)"
+  />
+</svg>
+
+<style>
+  .color-strip {
+    position: absolute;
+    inset: 0 0 auto;
+    display: block;
+    width: calc(100% - 1rem);
+    max-width: var(--site-grid-content-width);
+    height: 10px;
+    margin-inline: auto;
+    pointer-events: none;
+  }
+</style>

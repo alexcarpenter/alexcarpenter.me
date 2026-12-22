@@ -4,7 +4,7 @@ import Scrollbar from "./scrollbar.astro";
 const { label, class: className, scrollbar = true } = Astro.props;
 ---
 
-<swipe-carousel class:list={["relative block", className]}>
+<swipe-carousel class:list={["@container relative block", className]}>
   <slot name="header" />
   <div
     data-ref="viewport"
@@ -13,7 +13,7 @@ const { label, class: className, scrollbar = true } = Astro.props;
   >
     <ul
       data-ref="slides"
-      class="col-start-2 flex w-full min-w-0 gap-(--slide-gap) *:w-(--slide-width) *:shrink-0 *:snap-center after:[margin-inline-start:calc(-1*var(--slide-gap))] after:shrink-0 after:self-stretch after:pe-[calc((100vw-var(--content-width))/2)] after:content-['']"
+      class="col-start-2 flex w-full min-w-0 gap-(--slide-gap) *:w-(--slide-width) *:shrink-0 *:snap-center after:[margin-inline-start:calc(-1*var(--slide-gap))] after:shrink-0 after:self-stretch after:pe-[calc((100cqw-var(--content-width))/2)] after:content-['']"
     >
       <slot />
     </ul>

@@ -72,6 +72,7 @@
   }
 
   body {
+    --site-grid-content-width: calc(65ch + 2.5rem);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     display: flex;
@@ -311,7 +312,7 @@
 
 @layer utilities {
   .bg-grid {
-    background: conic-gradient(
+    background-image: conic-gradient(
       from 90deg at 50% 50%,
       transparent 0deg 90deg,
       var(--color-muted) 90deg 180deg,

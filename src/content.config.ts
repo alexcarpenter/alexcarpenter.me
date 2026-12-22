@@ -55,6 +55,18 @@ const now = defineCollection({
   }),
 });
 
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  schema: z.object({
+    name: z.string(),
+    link: z.url(),
+    type: z.enum(["Work", "Personal"]),
+    status: z.enum(["In progress", "Idle"]),
+    description: z.string(),
+    order: z.number().int(),
+  }),
+});
+
 const jobs = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/jobs" }),
   schema: z.object({
@@ -129,5 +141,6 @@ export const collections = {
   now,
   notes,
   ossContributions,
+  projects,
   recommendations,
 };
