@@ -72,7 +72,6 @@
   }
 
   body {
-    --site-grid-content-width: calc(65ch + 2.5rem);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     display: flex;

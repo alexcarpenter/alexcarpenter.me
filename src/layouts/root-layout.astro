@@ -1,7 +1,5 @@
 ---
 import "@/styles/global.css";
-import SiteGrid from "@/components/site-grid.astro";
-import ColorStrip from "@/components/color-strip.astro";
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const { title, description, bodyClass = "" } = Astro.props;
@@ -75,9 +73,7 @@ const metaDescription = description
     <slot name="head" />
   </head>
 
-  <body class:list={[bodyClass, "isolate"]}>
-    <SiteGrid />
-    <ColorStrip />
+  <body class={bodyClass}>
     <slot />
   </body>
 </html>
