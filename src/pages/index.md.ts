@@ -15,27 +15,6 @@ const homepageIntro = [
   "I do my best work on small teams that collaborate closely and ship often. I care deeply about design and craft, and I’m especially interested in how AI tools can help designers and engineers build better interfaces together.",
 ].join("\n");
 
-const projects = [
-  {
-    name: "I Brew My Own Coffee",
-    link: "https://ibrewmyown.coffee",
-    description:
-      "A curated collection of home coffee setups. Built with Astro, Tailwind CSS, and Base UI.",
-  },
-  {
-    name: "Curated",
-    link: "https://curated.alexcarpenter.me",
-    description:
-      "Weekly curated items including design inspiration, tools, and resources. Built with Astro.",
-  },
-  {
-    name: "RESILIENT—UI",
-    link: "https://github.com/alexcarpenter/resilient-ui",
-    description:
-      "Resources for building resilient user interfaces. Built with Next.js, Tailwind CSS, Base UI, shadcn/ui, and Fumadocs.",
-  },
-];
-
 const links = [
   ["GitHub", "https://github.com/alexcarpenter"],
   ["Twitter", "https://twitter.com/alexcarp_me"],
@@ -61,6 +40,7 @@ const getRepoName = (link: string) => {
 };
 
 export const GET: APIRoute = async () => {
+  const projects = await getCollection("projects");
   const jobs = await getCollection("jobs");
   const recommendations = await getCollection("recommendations");
   const ossContributions = await getCollection("ossContributions");
@@ -135,9 +115,10 @@ export const GET: APIRoute = async () => {
     "## Projects",
     "",
     projects
+      .sort((a, b) => a.data.order - b.data.order)
       .map(
-        (project) =>
-          `### [${project.name}](${project.link})\n\n${project.description}`,
+        ({ data: project }) =>
+          `### [${project.name}](${project.link})\n\n${project.description}\n\n${project.type} · ${project.status}`,
       )
       .join("\n\n"),
     "",
