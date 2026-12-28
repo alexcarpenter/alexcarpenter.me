@@ -1,0 +1,146 @@
+---
+import { CARP, timeline, TONE_HZ, WPM } from "./morse";
+
+const { marks, units } = timeline(CARP);
+const unit = 2;
+const width = units * unit;
+const height = 4;
+---
+
+<button
+  type="button"
+  data-morse
+  aria-label="Play CARP in Morse code"
+  class="relative flex cursor-pointer flex-col gap-[3px] outline-offset-4 select-none after:absolute after:-inset-2"
+>
+  <span aria-hidden="true" class="label">
+    <span>CW</span>
+    <span>{TONE_HZ}Hz</span>
+    <span>{WPM}wpm</span>
+  </span>
+  <svg
+    viewBox={`0 0 ${width} ${height}`}
+    width={width}
+    height={height}
+    aria-hidden="true"
+    class="overflow-visible"
+  >
+    <clipPath id="morse-reveal">
+      <rect data-ref="reveal" y={-1} width={width} height={height + 2}></rect>
+    </clipPath>
+
+    {["fill-separator", "fill-current"].map((fill) => (
+      <g
+        data-ref="layer"
+        class={fill}
+        clip-path={fill === "fill-current" ? "url(#morse-reveal)" : undefined}
+      >
+        {marks.map((mark) => (
+          <rect
+            class="mark"
+            x={mark.start * unit}
+            width={mark.units * unit}
+            height={height}
+          />
+        ))}
+      </g>
+    ))}
+  </svg>
+  <span aria-hidden="true" class="label">
+    <span>{units}u=Paris</span>
+    <span data-ref="status" class="status">
+      QRV
+    </span>
+  </span>
+  <span
+    aria-hidden="true"
+    class="copy pointer-events-none absolute top-1/2 right-full mr-5 flex -translate-y-1/2 whitespace-nowrap text-muted-foreground"
+  >
+    {CARP.map(({ char }) => (
+      <span data-ref="letter" class="letter" hidden>
+        {char}
+      </span>
+    ))}
+    <span data-ref="code"></span>
+  </span>
+</button>
+
+<script>
+  import "./morse-code";
+</script>
+
+<style>
+  button {
+    color: var(--color-muted-foreground);
+    transition: color 200ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    button:hover {
+      color: var(--color-foreground);
+    }
+  }
+
+  button[data-lit] {
+    color: var(--color-orange);
+  }
+
+  .label {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    color: var(--color-muted-foreground);
+    font-size: 7px;
+    font-weight: 500;
+    line-height: 1;
+    overflow: clip;
+    text-transform: uppercase;
+  }
+
+  .status {
+    transition: color 200ms ease;
+  }
+
+  [data-lit] .status {
+    color: var(--color-orange);
+  }
+
+  .copy {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  [data-lit] .copy {
+    opacity: 1;
+    transition-duration: 0ms;
+  }
+
+  .letter {
+    display: inline-block;
+    color: var(--color-foreground);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .letter {
+      transition:
+        filter 150ms var(--ease-out),
+        opacity 150ms var(--ease-out);
+
+      @starting-style {
+        filter: blur(2px);
+        opacity: 0.4;
+      }
+    }
+
+    .mark {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 120ms var(--ease-out);
+    }
+
+    .mark[data-on] {
+      transform: scaleY(1.5);
+      transition-duration: 30ms;
+    }
+  }
+</style>
