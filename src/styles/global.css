@@ -115,7 +115,7 @@
     scrollbar-width: thin;
     scrollbar-color: var(--color-separator) transparent;
     outline-offset: 4px;
-    overscroll-behavior: none;
+    overscroll-behavior-x: none;
   }
 
   pre code {
